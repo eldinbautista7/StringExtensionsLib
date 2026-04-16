@@ -1,0 +1,48 @@
+trigger:
+  - master
+
+pool:
+  name: MyLocalPool
+
+variables:
+  buildConfiguration: 'Release'
+
+steps:
+  - task: UseDotNet@2
+    displayName: 'Use .NET 8'
+    inputs:
+      packageType: 'sdk'
+      version: '8.x'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Restore'
+    inputs:
+      command: 'restore'
+      projects: '**/StringExtensionsLib/*.csproj'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Build'
+    inputs:
+      command: 'build'
+      projects: '**/StringExtensionsLib/*.csproj'
+      arguments: '--configuration $(buildConfiguration)'
+
+  - task: DotNetCoreCLI@2
+    displayName: 'Pack NuGet'
+    inputs:
+      command: 'pack'
+      packagesToPack: '**/StringExtensionsLib/*.csproj'
+      configuration: '$(buildConfiguration)'
+      outputDir: '$(Build.ArtifactStagingDirectory)'
+
+  - task: NuGetAuthenticate@1
+    displayName: 'Authenticate to Azure Artifacts'
+
+  - task: NuGetCommand@2
+    displayName: 'Push NuGet Package'
+    inputs:
+      command: 'push'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg'
+      nuGetFeedType: 'internal'
+      publishVstsFeed: 'StringExtensionsLib/StringExtensionsFeed'
+      allowPackageConflicts: true
