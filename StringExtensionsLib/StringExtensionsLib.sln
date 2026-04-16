@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34902.65
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StringExtensionsLib", "StringExtensionsLib.csproj", "{5DC094BE-2F50-4715-92B5-354D15201126}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StringExtensionsApp", "..\StringExtensionsApp\StringExtensionsApp.csproj", "{D156E9A7-3D6E-4B95-B86A-1F1332726550}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5DC094BE-2F50-4715-92B5-354D15201126}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DC094BE-2F50-4715-92B5-354D15201126}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DC094BE-2F50-4715-92B5-354D15201126}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DC094BE-2F50-4715-92B5-354D15201126}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D156E9A7-3D6E-4B95-B86A-1F1332726550}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D156E9A7-3D6E-4B95-B86A-1F1332726550}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D156E9A7-3D6E-4B95-B86A-1F1332726550}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D156E9A7-3D6E-4B95-B86A-1F1332726550}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {49BE901C-2DA8-48F1-87A1-1E81C482AF16}
+	EndGlobalSection
+EndGlobal
